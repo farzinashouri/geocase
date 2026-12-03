@@ -101,14 +101,23 @@ Use explicit IDs when you know exactly which edge cases you want.
 ```python
 import pytest
 
+from geocase import VectorCase
+
 
 @pytest.mark.geocase_case("dateline_crossing_polygon")
 def test_case_loads(geocase_case) -> None:
+    assert isinstance(geocase_case, VectorCase)
     gdf = geocase_case.load()
 
     assert geocase_case.id == "dateline_crossing_polygon"
     assert gdf.crs is not None
 ```
+
+`dateline_crossing_polygon` is a vector case (`category: vector`), so the fixture gives a
+`VectorCase` and `load()` returns a GeoDataFrame. The fixture is typed as `BaseCase`, which has
+no `load()`; the `isinstance` check tells both the reader and the type checker which kind of case
+it is. Raster cases (`RasterCase`) have `read()` instead, and NetCDF cases (`NetCDFCase`) have a
+`load()` that returns an `xarray.Dataset`.
 
 This is the most direct way to get started.
 

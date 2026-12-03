@@ -420,9 +420,12 @@ from __future__ import annotations
 
 import pytest
 
+from geocase import VectorCase
+
 
 @pytest.mark.geocase_case("dateline_crossing_polygon")
 def test_dateline_case(geocase_case) -> None:
+    assert isinstance(geocase_case, VectorCase)  # vector case: load() returns a GeoDataFrame
     gdf = geocase_case.load()
     assert geocase_case.id == "dateline_crossing_polygon"
     assert gdf.crs is not None
