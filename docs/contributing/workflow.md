@@ -280,6 +280,9 @@ pytest tests/unit/
 pytest tests/unit/test_case_models.py
 ```
 
+For experiments, use `playground/` at the repo root. Git ignores it, and `pytest tests`,
+ruff and mypy never look at it. Run it explicitly: `pytest playground -q`.
+
 ### CI job segmentation
 
 CI runs on GitHub Actions. `.github/workflows/ci.yml` fires on push and pull

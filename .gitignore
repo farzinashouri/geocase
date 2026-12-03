@@ -68,3 +68,7 @@ issues/gdal-warp-zero-height-dataset.md
 issues/gdal-small-coordinates-written-as-zero.md
 .agentbus/
 .claude/settings.local.json
+
+# Personal playground: try things here; nothing in it is committed.
+# `pytest tests` and the ruff/mypy gates never look at it.
+playground/
