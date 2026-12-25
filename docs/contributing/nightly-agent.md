@@ -423,6 +423,13 @@ branch when:
 - gates are still red after two fix attempts;
 - the issue does not say clearly what "done" means.
 
+"A decision" is not left to the agent's judgment: any choice the issue body
+does not settle that changes behaviour, output, file layout or docs wording
+counts as one. The agent asks it as one question with the options it sees.
+Only choices with no visible effect (local variable names, test helper
+structure) are made without asking. So write issues that settle every such
+choice, or run the issue in a local session instead.
+
 **To continue:** reply on the issue. On the next run, triage sees your new
 comment, removes `agent:needs-human` and re-triages the issue. If the answer
 makes it ready, you can also set `agent:ready` yourself.

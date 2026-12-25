@@ -84,6 +84,11 @@ comment on it.
    credentials, login or external filing is needed; a v1.0 public surface
    would change; deletion/revert/tag/release is needed; gates are red after two
    fix attempts; "done" is ambiguous.
+   **Do not guess the owner's decisions.** Any choice the issue body does
+   not settle that changes behaviour, output, file layout or docs wording is
+   a decision: stop and ask it as one specific question, with the options
+   you see. Only choices with no visible effect (local variable names, test
+   helper structure) are yours to make.
 8. **PR.** `gh pr create` with `Closes #N`, a summary, and gate results. Label
    the issue `agent:pr-open`. Never merge, tag, release, or push to `main`:
    the PR waits for the owner, who reviews it and merges it with

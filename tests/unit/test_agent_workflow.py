@@ -314,3 +314,14 @@ def test_command_hands_dot_claude_edits_to_a_human() -> None:
     # Claude Code protects .claude/ and a headless run cannot approve.
     text = (ROOT / ".claude" / "commands" / "work-next-issue.md").read_text()
     assert "never edit files under `.claude/`" in text
+
+
+def test_stop_step_treats_any_unsettled_choice_as_a_decision() -> None:
+    # 2026-12-25: the owner does not want the agent to guess. "A decision is
+    # needed" was left to the model's judgment; this rule names what counts.
+    text = (ROOT / ".claude" / "commands" / "work-next-issue.md").read_text()
+    step = " ".join(
+        text[text.index("**Stop and hand off**") : text.index("**PR.**")].split()
+    )
+    assert "Any choice the issue body does not settle" in step
+    assert "behaviour, output, file layout or docs wording" in step
