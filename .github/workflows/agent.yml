@@ -96,6 +96,7 @@ jobs:
             and /tmp/openrouter/models.json (current model list, with pricing) instead
             of calling the API or reading the environment.
           claude_args: >-
+            --model claude-opus-5-6
             --max-turns 250
             --add-dir /tmp
             --allowedTools "Read" "Edit" "Write" "Glob" "Grep"

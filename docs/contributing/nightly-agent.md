@@ -195,6 +195,7 @@ What each part does:
 | Environment | `setup-miniconda` from `environment.yml` | Only the conda env has GDAL/`osgeo`, which the catalog gates and `examples/` need |
 | PATH step | appends `$CONDA_PREFIX/bin` to `$GITHUB_PATH` | Claude's Bash tool does not use a login shell and would otherwise not find the env |
 | Action | `anthropics/claude-code-action@v1` | Runs Claude Code with the prompt |
+| Model | `--model claude-opus-5-6` | Pinned: without it the action's default applies (it was Sonnet 5.5) and can change without a commit. Opus uses the subscription's rate limits faster |
 | Turn limit | `--max-turns 250` | A typical full run uses 50–60; #25 used 144 |
 | No merge step | nothing in the workflow merges or turns on auto-merge (#194) | You merge each PR with `/merge-issue N` |
 

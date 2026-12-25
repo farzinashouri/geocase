@@ -97,6 +97,11 @@ def test_time_boxed_and_serialised(wf: dict[str, Any]) -> None:
     assert wf["concurrency"]["cancel-in-progress"] is False
 
 
+def test_model_is_pinned(wf: dict[str, Any]) -> None:
+    """Without --model the action's default applies and changes silently."""
+    assert "--model claude-opus-5-6" in _claude_step(wf)["with"]["claude_args"]
+
+
 def test_turn_cap_fits_a_full_issue(wf: dict[str, Any]) -> None:
     # #25 took 144 turns; at 120 the action marked a finished run as failed
     # and skipped the steps after it.

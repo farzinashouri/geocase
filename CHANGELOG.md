@@ -22,6 +22,12 @@ the entry verbatim.
 
 ## [Unreleased]
 
+### Changed — the development agent runs on Claude Opus 5.6
+
+No case, CRS, dtype, nodata, id or `risk_types` changed. Tooling only:
+`.github/workflows/agent.yml` now passes `--model claude-opus-5-6`. Before, no model was
+set and the action's default (Sonnet 5.5) was used.
+
 ### Added — optional `expectation` block on `case.yaml` (#182)
 
 `CaseMetadata.expectation` (`basis`, `reference`, `tolerance.abs`/`rel`,
