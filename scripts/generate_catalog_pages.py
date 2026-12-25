@@ -442,6 +442,26 @@ def _known_divergences_section(case: Any) -> list[str]:
     return lines
 
 
+def _expectation_section(case: Any) -> list[str]:
+    """Render where the case's expected values come from, if declared (#182)."""
+    expectation = getattr(case, "expectation", None)
+    if expectation is None:
+        return []
+
+    tolerance = expectation.tolerance
+    rows = [
+        ("Basis", expectation.basis),
+        ("Reference", _collapse(expectation.reference)),
+        ("Tolerance", f"abs {tolerance.abs:g}, rel {tolerance.rel:g}"),
+    ]
+    if expectation.version_dependence:
+        rows.append(("Version dependence", _collapse(expectation.version_dependence)))
+    lines = ["## Expected values come from", ""]
+    lines.extend(_table(("Field", "Value"), rows))
+    lines.append("")
+    return lines
+
+
 def _table(headers: tuple[str, str], rows: list[tuple[str, str]]) -> list[str]:
     lines = [f"| {headers[0]} | {headers[1]} |", "|---|---|"]
     lines.extend(f"| {left} | {right} |" for left, right in rows)
@@ -819,6 +839,7 @@ def _render_case_page(
         lines.append("")
 
     lines.extend(_known_answer_section(case))
+    lines.extend(_expectation_section(case))
     lines.extend(_known_divergences_section(case))
 
     # The hand-written prose sits high on the page, right after what the case

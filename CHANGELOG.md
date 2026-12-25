@@ -22,6 +22,14 @@ the entry verbatim.
 
 ## [Unreleased]
 
+### Added — optional `expectation` block on `case.yaml` (#182)
+
+`CaseMetadata.expectation` (`basis`, `reference`, `tolerance.abs`/`rel`,
+`version_dependence`) records where a case's expected values come from. Optional:
+no case is filled in yet and no shipped `case.yaml` changes (not a corpus change).
+`validate_catalog.py` rejects an unknown `basis`, an empty `reference` or a negative
+tolerance; cases that declare the block show it on their catalog page.
+
 ### Changed — agent PRs wait for the owner's merge; new `/merge-issue N` (#194)
 
 No case, CRS, dtype, nodata, id or `risk_types` changed. Tooling only: the "Enable
