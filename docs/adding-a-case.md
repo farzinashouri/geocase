@@ -436,6 +436,29 @@ so a repeat run surfaces only what is new. Add a record when you have
 one belongs in the case's `notes.md`, where it reads as an open question rather
 than as a settled non-finding.
 
+### Saying where the expected values come from: `expectation`
+
+`expectation` is an optional **top-level** block, one per case (not one per
+expected value), that records the provenance of the case's expected values
+under the [correctness policy (#181)](https://github.com/farzinashouri/geocase/issues/181):
+
+```yaml
+expectation:
+  basis: invariant        # standard | invariant | reference | convention
+  reference: "masked mean excludes NoData pixels"
+  tolerance: {abs: 1.0e-6, rel: 0}
+  version_dependence: null   # e.g. "GDAL >= 3.9 writes ..."; null = none known
+```
+
+- `basis` is one of `standard`, `invariant`, `reference` (a named tool) or
+  `convention` (a library's documented behaviour).
+- `reference` is required and non-empty: the standard's section, the invariant
+  in words, the reference tool and version, or the library and its convention.
+- `tolerance.abs` and `tolerance.rel` default to `0` and must not be negative.
+- A bad `basis`, an empty `reference` or a negative tolerance fails
+  `scripts/validate_catalog.py`. The block appears on the case's catalog page
+  under "Expected values come from"; cases without it are unchanged.
+
 #### Raster cases: always declare `expected_shape`
 
 For a raster case, declare the pixel dimensions as `[height, width]` (bands are

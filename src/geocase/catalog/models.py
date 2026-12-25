@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from geocase.catalog.risk_types import canonical_risk_types
 
@@ -262,6 +262,58 @@ class KnownDivergence(BaseModel):
         return value
 
 
+#: Where a case's expected values come from (correctness policy, #181):
+#:
+#: * ``standard`` -- a published standard states the value.
+#: * ``invariant`` -- a property that must hold, stated in words.
+#: * ``reference`` -- a named reference tool, with its version.
+#: * ``convention`` -- a library's documented convention.
+ExpectationBasis = Literal["standard", "invariant", "reference", "convention"]
+
+
+class Tolerance(BaseModel):
+    """How tightly an expected value is compared; both parts are ``>= 0``."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    abs: float = Field(default=0.0, ge=0.0)
+    rel: float = Field(default=0.0, ge=0.0)
+
+
+class Expectation(BaseModel):
+    """One block per case: the provenance of its expected values (#182).
+
+    Optional on :class:`CaseMetadata`, so no existing ``case.yaml`` changes.
+    Must stay in step with ``expectation`` in ``metadata/schemas/case.schema.yaml``.
+
+    Attributes:
+        basis: Kind of source the expected values rest on.
+        reference: Required and non-empty: the standard's section, the
+            invariant in words, the reference tool and version, or the library
+            and its documented convention.
+        tolerance: Comparison tolerance; exact by default.
+        version_dependence: A tool-version dependence such as
+            ``"GDAL >= 3.9 writes ..."``; ``None`` means none known.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    basis: ExpectationBasis
+    reference: str
+    tolerance: Tolerance = Field(default_factory=Tolerance)
+    version_dependence: str | None = None
+
+    @field_validator("reference")
+    @classmethod
+    def validate_reference_not_blank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError(
+                "Expectation reference cannot be blank -- name the standard, "
+                "invariant, reference tool or documented convention"
+            )
+        return value
+
+
 class AssertionHints(BaseModel):
     expect_loadable: bool = True
     expect_valid_geometry: bool | None = None
@@ -439,6 +491,9 @@ class CaseMetadata(BaseModel):
     # empty default: ``[]`` means "no divergence has been recorded", never "no
     # divergence exists". See :class:`KnownDivergence`.
     known_divergences: list[KnownDivergence] = Field(default_factory=list)
+
+    # Provenance of the expected values (#182). Optional; None = not declared.
+    expectation: Expectation | None = None
 
     params: dict[str, Any] = Field(default_factory=dict)
 
