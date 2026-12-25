@@ -3,8 +3,8 @@
 Mirrors ``scripts/generate_vector_coverage_matrix.py`` for the raster side
 (Step 7 of ``docs/plans/archive/08-raster-action-plan.md``). Scans
 ``src/geocase/data/core/raster/**/case.yaml`` through the catalog loader and
-emits a matrix covering product families, dtypes, delivery styles, and typed
-expectation coverage.
+emits a matrix covering product families, dtypes, delivery styles, transparency
+and georeferencing, and typed expectation coverage.
 """
 
 from __future__ import annotations
@@ -34,13 +34,37 @@ PRODUCT_FAMILIES: list[tuple[str, list[str]]] = [
     ("COG", ["cog"]),
 ]
 
-DTYPE_TARGETS = ["uint8", "uint16", "int16", "int32", "float32", "float64"]
+REQUIRED = "✅ required"
+WANTED = "wanted"
+
+DTYPE_TARGETS: list[tuple[str, str]] = [
+    ("uint8", REQUIRED),
+    ("uint16", REQUIRED),
+    ("int16", REQUIRED),
+    ("int32", REQUIRED),
+    ("float32", REQUIRED),
+    ("float64", REQUIRED),
+    ("int8", REQUIRED),
+    ("uint32", WANTED),
+    ("complex64", WANTED),
+]
 
 DELIVERY_STYLES: list[tuple[str, list[str]]] = [
     ("Single-file GeoTIFF", ["delivery:single-file", "single-file"]),
     ("Internal overviews / COG", ["cog", "overviews"]),
     ("External overviews", ["external_overviews", "external-overviews"]),
-    ("Compression variants", ["compression", "deflate", "lzw"]),
+]
+
+# Matched on tags only: many files are deflate-compressed without being about
+# compression, so a word in the title or description proves nothing.
+COMPRESSION_TAG_PREFIX = "compression:"
+
+# (row label, exact tag, target)
+TRANSPARENCY_AND_GEOREF: list[tuple[str, str, str]] = [
+    ("Alpha band", "transparency:alpha", REQUIRED),
+    ("Mask band (internal or `.msk`)", "transparency:mask", REQUIRED),
+    ("GCPs", "georef:gcps", WANTED),
+    ("RPCs", "georef:rpcs", WANTED),
 ]
 
 
@@ -132,6 +156,7 @@ def _present(flag: bool) -> str:
 
 def _build_markdown(entries: list[object]) -> str:
     texts = [_case_text(meta) for meta in entries]
+    tags = {tag for meta in entries for tag in getattr(meta, "tags", [])}
 
     family_counts = {
         label: sum(1 for text in texts if _has_any(text, terms))
@@ -142,12 +167,15 @@ def _build_markdown(entries: list[object]) -> str:
             getattr(getattr(meta, "assertions", None), "expected_dtype", None) == dtype
             for meta in entries
         )
-        for dtype in DTYPE_TARGETS
+        for dtype, _target in DTYPE_TARGETS
     }
     delivery_present = {
         label: any(_has_any(text, terms) for text in texts)
         for label, terms in DELIVERY_STYLES
     }
+    delivery_present["Compression variants"] = any(
+        tag.startswith(COMPRESSION_TAG_PREFIX) for tag in tags
+    )
 
     typed_band_count = sum(
         1
@@ -179,23 +207,31 @@ def _build_markdown(entries: list[object]) -> str:
     for label, _terms in PRODUCT_FAMILIES:
         count = family_counts[label]
         status = f"✅ {count} case(s)" if count else "❌ missing"
-        lines.append(f"| {label} | {status} | ✅ required |")
+        lines.append(f"| {label} | {status} | {REQUIRED} |")
 
     lines.append("")
     lines.append("#### B) Data types")
     lines.append("")
     lines.append("| dtype | Current coverage | Target |")
     lines.append("|---|---:|---:|")
-    for dtype in DTYPE_TARGETS:
-        lines.append(f"| {dtype} | {_present(dtype_present[dtype])} | ✅ required |")
+    for dtype, target in DTYPE_TARGETS:
+        lines.append(f"| {dtype} | {_present(dtype_present[dtype])} | {target} |")
 
     lines.append("")
     lines.append("#### C) Delivery styles")
     lines.append("")
     lines.append("| Delivery style | Current coverage | Target |")
     lines.append("|---|---:|---:|")
-    for label, _terms in DELIVERY_STYLES:
-        lines.append(f"| {label} | {_present(delivery_present[label])} | ✅ required |")
+    for label, present in delivery_present.items():
+        lines.append(f"| {label} | {_present(present)} | {REQUIRED} |")
+
+    lines.append("")
+    lines.append("#### D) Transparency and georeferencing")
+    lines.append("")
+    lines.append("| Transparency and georeferencing | Current coverage | Target |")
+    lines.append("|---|---:|---:|")
+    for label, tag, target in TRANSPARENCY_AND_GEOREF:
+        lines.append(f"| {label} | {_present(tag in tags)} | {target} |")
 
     return "\n".join(lines) + "\n"
 

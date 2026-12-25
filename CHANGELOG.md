@@ -22,6 +22,20 @@ the entry verbatim.
 
 ## [Unreleased]
 
+### Changed — three cases declare their dtype; the raster coverage matrix is corrected (#213)
+
+- `geotiff_int8_small` now declares `expected_dtype: int8`.
+- `geotiff_int32_small` now declares `expected_dtype: int32`.
+- `geotiff_float64_small` now declares `expected_dtype: float64`.
+
+The data files, CRS, dtype, nodata, ids and `risk_types` of these cases did not change.
+The content gate and `assert_matches_raster_hints` now check their dtype.
+
+The raster coverage matrix no longer reports `int32` and `float64` as missing. It has new
+rows for `int8`, `uint32` and `complex64`, and a new section for alpha bands, mask bands,
+GCPs and RPCs, matched by exact tag. "Compression variants" now counts only cases with a
+`compression:` tag.
+
 ### Changed — the development agent runs on Claude Opus 5.6
 
 No case, CRS, dtype, nodata, id or `risk_types` changed. Tooling only:

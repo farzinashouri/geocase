@@ -15,7 +15,7 @@ Int8 raster values overflow or get coerced to float because code does not respec
 
 <figure class="gc-figure">
 <img class="gc-diagram gc-preview" src="../../previews/geotiff_int8_small.png" alt="Pixels of geotiff_int8_small, a 10x10 raster, with NoData in magenta" loading="lazy" decoding="async">
-<figcaption>10x10 px. Rendered from the case's actual pixels, contrast-stretched for display; NoData is shown in magenta.</figcaption>
+<figcaption>10x10 px, int8. Rendered from the case's actual pixels, contrast-stretched for display; NoData is shown in magenta.</figcaption>
 </figure>
 
 | Property | Value |
@@ -73,6 +73,7 @@ Confirm that signed 8-bit integer rasters open with the correct dtype and preser
 | `expect_crs` | yes |
 | `expected_epsg` | `32633` |
 | `expect_nodata` | yes |
+| `expected_dtype` | `int8` |
 | `expected_shape` | `[10, 10]` |
 
 ## Known answer
