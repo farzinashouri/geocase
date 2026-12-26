@@ -26,9 +26,12 @@ Cases declaring typed band-count expectations: **34/47**.
 | uint8 | ✅ present | ✅ required |
 | uint16 | ✅ present | ✅ required |
 | int16 | ✅ present | ✅ required |
-| int32 | ❌ missing | ✅ required |
+| int32 | ✅ present | ✅ required |
 | float32 | ✅ present | ✅ required |
-| float64 | ❌ missing | ✅ required |
+| float64 | ✅ present | ✅ required |
+| int8 | ✅ present | ✅ required |
+| uint32 | ❌ missing | wanted |
+| complex64 | ❌ missing | wanted |
 
 #### C) Delivery styles
 
@@ -38,3 +41,12 @@ Cases declaring typed band-count expectations: **34/47**.
 | Internal overviews / COG | ✅ present | ✅ required |
 | External overviews | ✅ present | ✅ required |
 | Compression variants | ❌ missing | ✅ required |
+
+#### D) Transparency and georeferencing
+
+| Transparency and georeferencing | Current coverage | Target |
+|---|---:|---:|
+| Alpha band | ❌ missing | ✅ required |
+| Mask band (internal or `.msk`) | ❌ missing | ✅ required |
+| GCPs | ❌ missing | wanted |
+| RPCs | ❌ missing | wanted |
