@@ -1206,6 +1206,13 @@ def test_clip_raster_perfect_handles_all_raster_cases(geocase: Any, tmp_path: Pa
         )
         original_width = src.width
         original_height = src.height
+        has_crs = src.crs is not None
+
+    if not has_crs:
+        # Refusing is the right answer: the bbox cannot be interpreted.
+        with pytest.raises(ValueError, match="no CRS"):
+            clip_raster_perfect(str(geocase.primary_path), str(output_path), bbox)
+        return
 
     clip_raster_perfect(str(geocase.primary_path), str(output_path), bbox)
 
@@ -1568,6 +1575,8 @@ def test_reproject_geometry_handles_all_polygon_cases(geocase: Any) -> None:
     """Question 11: discover which bundled polygon fixtures break the simple helper."""
     context = describe_case_data(geocase)
     geom = _load_selected_geometry(geocase)
+    if geocase.metadata.assertions.expect_crs is False and geocase.metadata.crs is None:
+        pytest.skip("Without a source CRS there is nothing to reproject from.")
     assert geocase.metadata.crs is not None
 
     src_epsg = CRS.from_user_input(geocase.metadata.crs).to_epsg()
@@ -1598,6 +1607,8 @@ def test_reproject_geometry_handles_all_polygon_cases(geocase: Any) -> None:
 def test_reproject_geometry_perfect_handles_all_polygon_cases(geocase: Any) -> None:
     """Question 11 perfect: handle nearly all bundled polygon fixtures without handpicking ids."""
     geom = _load_selected_geometry(geocase)
+    if geocase.metadata.assertions.expect_crs is False and geocase.metadata.crs is None:
+        pytest.skip("Without a source CRS there is nothing to reproject from.")
     assert geocase.metadata.crs is not None
 
     src_epsg = CRS.from_user_input(geocase.metadata.crs).to_epsg()
@@ -1944,6 +1955,8 @@ def test_sample_raster_at_lonlat_handles_all_raster_cases(geocase: Any) -> None:
     from osgeo import gdal
 
     with rasterio.open(geocase.primary_path) as src:
+        if src.crs is None:
+            pytest.skip("Without a CRS no lon/lat maps to a pixel.")
         row, col, expected = _first_valid_pixel(src)
         x, y = src.xy(row, col)
         lon, lat = Transformer.from_crs(src.crs, "EPSG:4326", always_xy=True).transform(x, y)
@@ -1963,6 +1976,8 @@ def test_sample_raster_at_lonlat_perfect_handles_all_raster_cases(geocase: Any) 
     from osgeo import gdal
 
     with rasterio.open(geocase.primary_path) as src:
+        if src.crs is None:
+            pytest.skip("Without a CRS no lon/lat maps to a pixel.")
         row, col, expected = _first_valid_pixel(src)
         x, y = src.xy(row, col)
         lon, lat = Transformer.from_crs(src.crs, "EPSG:4326", always_xy=True).transform(x, y)

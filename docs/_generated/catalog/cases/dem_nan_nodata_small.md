@@ -117,7 +117,7 @@ Computed from the actual bytes and gated against them. Grade your own output aga
 - [Land Cover With Ambiguous Zero](landcover_ambiguous_zero_small.md) -- `landcover_ambiguous_zero_small`
 - [Water Mask Small](water_mask_small.md) -- `water_mask_small`
 - [Bottom-Up DEM (Positive Y Resolution)](bottom_up_dem_small.md) -- `bottom_up_dem_small`
-- [GeoTIFF Int8 Small](geotiff_int8_small.md) -- `geotiff_int8_small`
+- [DEM With a Compound CRS](compound_crs_dem_small.md) -- `compound_crs_dem_small`
 
 <script type="application/ld+json">
 {

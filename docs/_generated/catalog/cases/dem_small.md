@@ -147,7 +147,7 @@ NaN NoData semantics.
 - [Multispectral Sentinel-2-like Small](multispectral_s2_like_small.md) -- `multispectral_s2_like_small`
 - [Water Mask Small](water_mask_small.md) -- `water_mask_small`
 - [NDVI Scaled Int16 Small](ndvi_scaled_int16_small.md) -- `ndvi_scaled_int16_small`
-- [NDVI Small](ndvi_small.md) -- `ndvi_small`
+- [DEM With a Compound CRS](compound_crs_dem_small.md) -- `compound_crs_dem_small`
 
 ## Read more
 

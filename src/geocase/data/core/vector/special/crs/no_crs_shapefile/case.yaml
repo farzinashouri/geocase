@@ -1,0 +1,72 @@
+id: no_crs_shapefile
+title: Shapefile Without a CRS
+description: >
+  Code crashes on a missing CRS, or silently assumes EPSG:4326, when a shapefile
+  has no .prj file. This shapefile holds one square with projected coordinates
+  and no .prj, so a reader reports no CRS and the position cannot be known.
+category: vector
+format: Shapefile
+test_tier: unit
+size_class: tiny
+storage_class: bundled
+redistributable: true
+schema_version: "1.0"
+status: validated
+
+tags:
+  - vector
+  - polygon
+  - shapefile
+  - crs
+  - missing_crs
+  - valid
+
+risk_types:
+  - crs/mishandled
+
+behavioral_goal: >
+  Expose code that calls a method on a CRS that is None, or that fills in
+  EPSG:4326 instead of reporting that the CRS is unknown.
+
+expected_capabilities:
+  - load
+  - geometry-validation
+
+loader_hint: geopandas
+geometry_type: Polygon
+# The file declares no CRS. That is the case, not an omission.
+crs: null
+
+# Hand-written; scripts/catalog_extent.py does not touch it.
+region: "Unplaceable -- the file declares no CRS"
+
+files:
+  primary: no_crs.shp
+  sidecars:
+    - no_crs.dbf
+    - no_crs.shx
+    - no_crs.cpg
+  notes: notes.md
+
+source:
+  name: geocase-synthetic
+  license: MIT
+
+assertions:
+  expect_loadable: true
+  expect_valid_geometry: true
+  expect_crs: false
+  expected_geometry_types:
+    - Polygon
+
+expectation:
+  basis: convention
+  reference: >-
+    A shapefile stores its CRS only in the .prj sidecar. Without that file,
+    geopandas documents GeoDataFrame.crs as None.
+  tolerance: {abs: 0, rel: 0}
+  version_dependence: null
+
+params:
+  generator: scripts/generate_vector_fixtures.py
+  expected_feature_count: 1

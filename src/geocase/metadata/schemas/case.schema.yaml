@@ -256,8 +256,11 @@ properties:
       - Mixed
 
   crs:
-    type: string
-    description: Declared CRS identifier, usually EPSG or OGC form.
+    type: [string, "null"]
+    description: >
+      Declared CRS identifier, usually EPSG or OGC form; a compound CRS is
+      written `EPSG:<horizontal>+<vertical>`. `null` with `expect_crs: false`
+      means the file has no CRS.
 
   extent:
     type: object

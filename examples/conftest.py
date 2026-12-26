@@ -191,6 +191,21 @@ _SIMPLE_EXPECTED_FAILURES: frozenset[str] = frozenset({
     # geometries" limitation the self-intersection and spike entries above
     # already record.
     "test_area_m2_handles_all_polygon_cases[vector-polygon-epsg4326-batch-boundary-invalid-large]",
+    # The CRS-kind cases (#207): a national grid, a CRS in feet, and a
+    # shapefile with no CRS. The same limitation as the UTM cases above: the
+    # simple implementations assume their input is in degrees.
+    "test_area_m2_handles_all_polygon_cases[vector-polygon-epsg27700-geopackage-national-grid-projected]",
+    "test_area_m2_handles_all_polygon_cases[vector-polygon-epsg2263-feet-geopackage-projected]",
+    "test_area_m2_handles_all_polygon_cases[vector-polygon-missing-crs-shapefile-valid]",
+    "test_buffer_in_meters_handles_all_polygon_cases[vector-polygon-epsg27700-geopackage-national-grid-projected]",
+    "test_buffer_in_meters_handles_all_polygon_cases[vector-polygon-epsg2263-feet-geopackage-projected]",
+    "test_buffer_in_meters_handles_all_polygon_cases[vector-polygon-missing-crs-shapefile-valid]",
+    "test_crosses_antimeridian_handles_all_polygon_cases[vector-polygon-epsg27700-geopackage-national-grid-projected]",
+    "test_crosses_antimeridian_handles_all_polygon_cases[vector-polygon-epsg2263-feet-geopackage-projected]",
+    "test_crosses_antimeridian_handles_all_polygon_cases[vector-polygon-missing-crs-shapefile-valid]",
+    "test_validate_polygon_geometry_handles_all_polygon_cases[vector-polygon-epsg27700-geopackage-national-grid-projected]",
+    "test_validate_polygon_geometry_handles_all_polygon_cases[vector-polygon-epsg2263-feet-geopackage-projected]",
+    "test_validate_polygon_geometry_handles_all_polygon_cases[vector-polygon-missing-crs-shapefile-valid]",
 })
 
 

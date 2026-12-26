@@ -104,6 +104,10 @@ These make the case easy to select later:
 - `geometry_type` for vector cases
 - `crs` when relevant
 
+Write a compound CRS as `EPSG:<horizontal>+<vertical>`, for example
+`EPSG:32633+3855`. It has no single EPSG code, so leave `expected_epsg` out. For a file
+that has no CRS, write `crs: null` and `expect_crs: false`, and explain it in a comment.
+
 Choose tags based on how users are likely to search for the scenario in tests.
 Good examples: `vector`, `polygon`, `hole`, `invalid`, `nodata`.
 

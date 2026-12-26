@@ -119,10 +119,10 @@ Upstream: <https://github.com/farzinashouri/geocase/blob/main/docs/plans/38-six-
 ## Related cases
 
 - [Land Cover With Ambiguous Zero](landcover_ambiguous_zero_small.md) -- `landcover_ambiguous_zero_small`
+- [DEM With a Compound CRS](compound_crs_dem_small.md) -- `compound_crs_dem_small`
 - [DEM NaN NoData Small](dem_nan_nodata_small.md) -- `dem_nan_nodata_small`
 - [DEM Small](dem_small.md) -- `dem_small`
 - [Multispectral Sentinel-2-like Small](multispectral_s2_like_small.md) -- `multispectral_s2_like_small`
-- [NDVI Scaled Int16 Small](ndvi_scaled_int16_small.md) -- `ndvi_scaled_int16_small`
 
 <script type="application/ld+json">
 {

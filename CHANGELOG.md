@@ -22,6 +22,30 @@ the entry verbatim.
 
 ## [Unreleased]
 
+### Added — five cases for CRS kinds the catalog did not cover (#207)
+
+| Case id | CRS | Format | `risk_types` |
+|---|---|---|---|
+| `british_national_grid_polygon` | EPSG:27700 | GeoPackage | `crs/mishandled`, `crs/reprojection_error` |
+| `state_plane_feet_polygon` | EPSG:2263, US survey feet | GeoPackage | `crs/units` |
+| `compound_crs_dem_small` | EPSG:32633+3855 (UTM 33N + EGM2008 height) | GeoTIFF, `float32` | `crs/mishandled`, `crs/projection_failure` |
+| `no_crs_shapefile` | none, no `.prj` | Shapefile | `crs/mishandled` |
+| `no_crs_raster_small` | none, transform kept | GeoTIFF, `uint8` | `crs/mishandled` |
+
+The catalog now has 180 cases. No existing case changed. The five are the first cases with
+an `expectation` block.
+
+**This can break a test that selects by tag, risk type or suite.** All five carry the tag
+`crs`, so they join the suite `crs-edge-cases`; the three vector cases also join
+`vector-crs-edge`. `no_crs_shapefile` loads with `gdf.crs` = `None`, and
+`no_crs_raster_small` opens with `src.crs` = `None`: a test that asserts
+`gdf.crs is not None` for every selected case now fails on them, and `gdf.to_crs(...)`
+raises `ValueError: Cannot transform naive geometries`. Check
+`case.assertions.expect_crs` first. `src.crs.to_epsg()` is `None` for
+`compound_crs_dem_small`.
+
+`case.schema.yaml` now allows `crs: null`, as `CaseMetadata.crs` already did.
+
 ### Changed — three cases declare their dtype; the raster coverage matrix is corrected (#213)
 
 - `geotiff_int8_small` now declares `expected_dtype: int8`.

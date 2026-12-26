@@ -133,9 +133,9 @@ against one.
 
 - [Dense Ring Polygon (4096 vertices)](dense_ring_polygon_4k.md) -- `dense_ring_polygon_4k`
 - [Dense Ring Polygon (4096 vertices, GeoPackage)](dense_ring_polygon_4k_gpkg.md) -- `dense_ring_polygon_4k_gpkg`
+- [British National Grid Polygon](british_national_grid_polygon.md) -- `british_national_grid_polygon`
 - [Format-Limited KML Case](format_limited_kml_case.md) -- `format_limited_kml_case`
 - [Format-limited Precision Polygon](format_limited_precision_polygon.md) -- `format_limited_precision_polygon`
-- [Invalid Geometry at Feature 9,999 (GeoPackage)](invalid_geometry_at_scale_gpkg.md) -- `invalid_geometry_at_scale_gpkg`
 
 <script type="application/ld+json">
 {

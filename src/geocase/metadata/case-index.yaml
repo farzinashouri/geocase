@@ -5,6 +5,7 @@ cases:
 - path: data/core/netcdf/ndvi_packed_netcdf/case.yaml
 - path: data/core/raster/cog_multispectral_small/case.yaml
 - path: data/core/raster/cog_singleband_small/case.yaml
+- path: data/core/raster/compound_crs_dem_small/case.yaml
 - path: data/core/raster/crs_family_pair/case_crs_family_pair_geographic.yaml
 - path: data/core/raster/crs_family_pair/case_crs_family_pair_projected.yaml
 - path: data/core/raster/dem_nan_nodata_small/case.yaml
@@ -30,6 +31,7 @@ cases:
 - path: data/core/raster/multispectral_s2_like_small/case.yaml
 - path: data/core/raster/ndvi_scaled_int16_small/case.yaml
 - path: data/core/raster/ndvi_small/case.yaml
+- path: data/core/raster/no_crs_raster_small/case.yaml
 - path: data/core/raster/optical_dateline_small/case.yaml
 - path: data/core/raster/optical_dateline_west_small/case.yaml
 - path: data/core/raster/optical_equator_small/case.yaml
@@ -120,15 +122,18 @@ cases:
 - path: data/core/vector/polygon/sqlite/polygon_sqlite_baseline/case.yaml
 - path: data/core/vector/polygon/wkb/polygon_wkb_baseline/case.yaml
 - path: data/core/vector/polygon/wkt/polygon_wkt_baseline/case.yaml
+- path: data/core/vector/special/crs/british_national_grid_polygon/case.yaml
 - path: data/core/vector/special/crs/crs_mismatch_overlay_pair/case.yaml
 - path: data/core/vector/special/crs/equator_crossing_line/case.yaml
 - path: data/core/vector/special/crs/equator_polygon/case.yaml
+- path: data/core/vector/special/crs/no_crs_shapefile/case.yaml
 - path: data/core/vector/special/crs/north_pole_point/case.yaml
 - path: data/core/vector/special/crs/north_pole_polygon/case.yaml
 - path: data/core/vector/special/crs/rasterize_match_utm33_polygon/case.yaml
 - path: data/core/vector/special/crs/rasterize_match_wgs84_polygon/case.yaml
 - path: data/core/vector/special/crs/south_pole_point/case.yaml
 - path: data/core/vector/special/crs/south_pole_polygon/case.yaml
+- path: data/core/vector/special/crs/state_plane_feet_polygon/case.yaml
 - path: data/core/vector/special/crs/svalbard_special_zone_polygon/case.yaml
 - path: data/core/vector/special/crs/utm_zone_1n_small/case.yaml
 - path: data/core/vector/special/crs/utm_zone_33_polygon/case.yaml

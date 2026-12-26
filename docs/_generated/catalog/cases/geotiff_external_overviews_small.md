@@ -110,9 +110,9 @@ Computed from the actual bytes and gated against them. Grade your own output aga
 
 - [COG Multispectral Small](cog_multispectral_small.md) -- `cog_multispectral_small`
 - [COG Single-Band Small](cog_singleband_small.md) -- `cog_singleband_small`
+- [DEM With a Compound CRS](compound_crs_dem_small.md) -- `compound_crs_dem_small`
 - [DEM NaN NoData Small](dem_nan_nodata_small.md) -- `dem_nan_nodata_small`
 - [DEM Small](dem_small.md) -- `dem_small`
-- [Land Cover With Ambiguous Zero](landcover_ambiguous_zero_small.md) -- `landcover_ambiguous_zero_small`
 
 <script type="application/ld+json">
 {

@@ -133,9 +133,9 @@ issues in zone-edge workflows.
 
 - [CRS Family Pair -- Geographic (WGS 84)](crs_family_pair_geographic.md) -- `crs_family_pair_geographic`
 - [CRS Family Pair -- Projected (UTM 33N)](crs_family_pair_projected.md) -- `crs_family_pair_projected`
+- [DEM With a Compound CRS](compound_crs_dem_small.md) -- `compound_crs_dem_small`
 - [CRS Mismatch Overlay Pair](crs_mismatch_overlay_pair.md) -- `crs_mismatch_overlay_pair`
-- [Rasterize Match WGS84 Polygon](rasterize_match_wgs84_polygon.md) -- `rasterize_match_wgs84_polygon`
-- [Svalbard Special Zone Polygon](svalbard_special_zone_polygon.md) -- `svalbard_special_zone_polygon`
+- [Raster Without a CRS](no_crs_raster_small.md) -- `no_crs_raster_small`
 
 <script type="application/ld+json">
 {

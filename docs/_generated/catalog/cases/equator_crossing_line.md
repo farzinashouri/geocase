@@ -103,10 +103,10 @@ Simple LineString crossing the equator for geographic boundary coverage.
 ## Related cases
 
 - [Equator-Crossing Polygon](equator_polygon.md) -- `equator_polygon`
+- [British National Grid Polygon](british_national_grid_polygon.md) -- `british_national_grid_polygon`
 - [LineString CSV_WKT Baseline](linestring_csv_wkt_baseline.md) -- `linestring_csv_wkt_baseline`
 - [LineString FlatGeobuf Baseline](linestring_flatgeobuf_baseline.md) -- `linestring_flatgeobuf_baseline`
 - [LineString GeoArrow Baseline](linestring_geoarrow_baseline.md) -- `linestring_geoarrow_baseline`
-- [LineString GeoPackage Baseline](linestring_geopackage_baseline.md) -- `linestring_geopackage_baseline`
 
 <script type="application/ld+json">
 {
