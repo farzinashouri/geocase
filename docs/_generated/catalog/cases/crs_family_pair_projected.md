@@ -154,9 +154,9 @@ agree in WGS 84 to within a millidegree.
 
 - [CRS Family Pair -- Geographic (WGS 84)](crs_family_pair_geographic.md) -- `crs_family_pair_geographic`
 - [GeoTIFF UTM Boundary](geotiff_utm_boundary.md) -- `geotiff_utm_boundary`
+- [DEM With a Compound CRS](compound_crs_dem_small.md) -- `compound_crs_dem_small`
+- [Raster Without a CRS](no_crs_raster_small.md) -- `no_crs_raster_small`
 - [Rasterize Match WGS84 Polygon](rasterize_match_wgs84_polygon.md) -- `rasterize_match_wgs84_polygon`
-- [All Valid Rectangular Raster](all_valid_rectangular.md) -- `all_valid_rectangular`
-- [Bottom-Up DEM (Positive Y Resolution)](bottom_up_dem_small.md) -- `bottom_up_dem_small`
 
 <script type="application/ld+json">
 {

@@ -62,8 +62,9 @@ class RasterSpec:
     # nodata mask, so the footprint cannot drift away from the pixels it
     # describes.
     emit_footprint: bool = False
-    # CRS / transform overrides for geography-specific scenes.
-    crs: str = _CRS
+    # CRS / transform overrides for geography-specific scenes. ``None`` writes
+    # a file that has a transform but no CRS.
+    crs: str | None = _CRS
     transform: Any | None = None
     # COG-style / overview controls.
     tiled: bool = False
@@ -167,6 +168,7 @@ def _specs() -> list[RasterSpec]:
         *_single_variable_specs(),
         *_overlap_group_specs(),
         *_crs_family_specs(),
+        *_crs_kind_specs(),
     ]
 
 
@@ -804,6 +806,40 @@ def _crs_family_specs() -> list[RasterSpec]:
             band_names=["elevation"],
             emit_geographic_twin=True,
         )
+    ]
+
+
+def _crs_kind_specs() -> list[RasterSpec]:
+    """Two CRS situations no other raster has (#207): compound, and none at all.
+
+    ``compound_crs_dem_small`` is a DEM whose CRS has a vertical part, so a
+    reader can lose it without an error. GDAL writes it as GeoTIFF 1.1 keys.
+
+    ``no_crs_raster_small`` keeps an ordinary north-up transform. With an
+    identity transform it would be an ungeoreferenced image, which is a
+    different situation: here the position looks usable and is not.
+    """
+    return [
+        RasterSpec(
+            case_id="compound_crs_dem_small",
+            primary="compound_crs_dem_small.tif",
+            bands=[(_ramp(0).astype("float32") * 3.5) + 400.0],
+            dtype="float32",
+            band_names=["elevation"],
+            compression="deflate",
+            crs="EPSG:32633+3855",
+            transform=from_origin(500000.0, 5200000.0, 30.0, 30.0),
+        ),
+        RasterSpec(
+            case_id="no_crs_raster_small",
+            primary="no_crs_raster_small.tif",
+            bands=[_ramp(0)],
+            dtype="uint8",
+            band_names=["value"],
+            compression="deflate",
+            crs=None,
+            transform=from_origin(400000.0, 5650000.0, 10.0, 10.0),
+        ),
     ]
 
 

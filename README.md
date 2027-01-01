@@ -36,7 +36,7 @@ averages the sentinel in and reports **−152.9 m** for terrain whose real mean 
 Nothing raises and nothing warns — the number is simply wrong, and it stays wrong all the way
 into the report. The only thing that catches it is a test file that actually has NoData in it.
 
-That is what GeoCase is: 175 curated vector, raster and NetCDF files, each one built around a
+That is what GeoCase is: 180 curated vector, raster and NetCDF files, each one built around a
 failure mode that survives code review.
 
 Most of them are about **geometry, CRS and georeferencing conventions** — the assumptions a
@@ -91,7 +91,7 @@ ship as a versioned dependency instead of a folder nobody remembers the provenan
 give a coding assistant something to reach for instead of inventing a fixture that agrees with
 the bug.)
 
-> Status: **1.2.1 is available on [PyPI](https://pypi.org/project/geocase/)** — `pip install geocase`. The compatibility promise covers two surfaces — the `pytest` workflow (fixtures and markers) and the `import geocase` public API. 175 bundled cases, 5.1 MB. Remote dataset transport is not built yet: remote cases are listed but raise `RemoteCaseUnavailableError`; see the [changelog](https://github.com/farzinashouri/geocase/blob/main/CHANGELOG.md).
+> Status: **1.2.1 is available on [PyPI](https://pypi.org/project/geocase/)** — `pip install geocase`. The compatibility promise covers two surfaces — the `pytest` workflow (fixtures and markers) and the `import geocase` public API. 180 bundled cases, 5.8 MB. Remote dataset transport is not built yet: remote cases are listed but raise `RemoteCaseUnavailableError`; see the [changelog](https://github.com/farzinashouri/geocase/blob/main/CHANGELOG.md).
 
 ## Quick Start
 

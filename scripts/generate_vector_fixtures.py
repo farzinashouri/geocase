@@ -189,6 +189,9 @@ class VectorSpec:
     #: Value written to the ``id`` column. Overridden only by the int64 case:
     #: 9007199254740993 is 2^53 + 1, the first integer a float64 cannot hold.
     id_value: int = 1
+    #: EPSG code the file declares. ``None`` writes no CRS at all, which for
+    #: a Shapefile means no ``.prj`` sidecar.
+    epsg: int | None = _SRID
 
     @property
     def path(self) -> Path:
@@ -493,6 +496,51 @@ def _dimensional_specs(vector_root: Path = VECTOR_ROOT) -> list[VectorSpec]:
                 # The int64 rider rides on the GPKG sibling, which is the half
                 # with a real attribute table to carry it.
                 id_value=_BIG_ID if fmt == "GPKG" else 1,
+            )
+        )
+    return specs
+
+
+#: The CRS-kind cases (#207): ``case_id -> (epsg, west, south, side)``, a square
+#: in the units of its own CRS. A plain square on purpose, so a wrong area or a
+#: wrong position can only come from the CRS.
+#:
+#: ``no_crs_shapefile`` holds projected ordinates, far outside degree range: with
+#: small numbers, code that assumes EPSG:4326 would look right by accident.
+_CRS_KIND_SQUARES: dict[str, tuple[int | None, float, float, float]] = {
+    "british_national_grid_polygon": (27700, 530000.0, 180000.0, 1000.0),
+    "state_plane_feet_polygon": (2263, 980000.0, 200000.0, 1000.0),
+    "no_crs_shapefile": (None, 400000.0, 5650000.0, 1000.0),
+}
+
+
+def _crs_kind_specs(vector_root: Path = VECTOR_ROOT) -> list[VectorSpec]:
+    """The cases whose subject is the CRS itself: national grid, feet, none."""
+    from shapely.geometry import Polygon
+
+    cases = _read_case_files(vector_root)
+
+    specs: list[VectorSpec] = []
+    for case_id, (epsg, west, south, side) in sorted(_CRS_KIND_SQUARES.items()):
+        entry = cases.get(case_id)
+        if entry is None:
+            raise RuntimeError(
+                f"CRS-kind case '{case_id}' has no case.yaml under {vector_root}"
+            )
+        case_dir, data = entry
+        primary = data["files"]["primary"]
+        east, north = west + side, south + side
+        specs.append(
+            VectorSpec(
+                case_id=case_id,
+                rel_path=(case_dir / primary).relative_to(vector_root).as_posix(),
+                format=data["format"],
+                layer=Path(primary).stem,
+                geometry_type=data["geometry_type"],
+                geometry=Polygon(
+                    [(west, south), (east, south), (east, north), (west, north)]
+                ),
+                epsg=epsg,
             )
         )
     return specs
@@ -881,8 +929,8 @@ def _remove_existing(primary: Path) -> None:
         path.unlink()
 
 
-def _spatial_reference() -> Any:
-    """Return the EPSG:4326 SRS every fixture is written with.
+def _spatial_reference(epsg: int | None = _SRID) -> Any:
+    """Return the SRS a fixture is written with; ``None`` when it has no CRS.
 
     ``OAMS_TRADITIONAL_GIS_ORDER`` is not optional. EPSG:4326 declares its axes
     as (latitude, longitude), and GDAL 3 honours that by default -- so the
@@ -899,10 +947,13 @@ def _spatial_reference() -> Any:
     but round-trips correctly through OGR, and it is the real behaviour of the
     URN form -- worth keeping rather than papering over.
     """
+    if epsg is None:
+        return None
+
     from osgeo import osr
 
     srs = osr.SpatialReference()
-    srs.ImportFromEPSG(_SRID)
+    srs.ImportFromEPSG(epsg)
     srs.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
     return srs
 
@@ -948,7 +999,7 @@ def _write_ogr(spec: VectorSpec, dest: Path) -> None:
         ds = driver.CreateDataSource(str(dest), options=ds_options)
         layer = ds.CreateLayer(
             spec.layer,
-            _spatial_reference(),
+            _spatial_reference(spec.epsg),
             getattr(ogr, spec.ogr_geometry_type),
             options=layer_options,
         )
@@ -1019,7 +1070,7 @@ def _frame(spec: VectorSpec) -> Any:
     return geopandas.GeoDataFrame(
         {_ID_FIELD: [1], _NAME_FIELD: [spec.case_id]},
         geometry=[spec.geometry],
-        crs=f"EPSG:{_SRID}",
+        crs=None if spec.epsg is None else f"EPSG:{spec.epsg}",
     )
 
 
@@ -1437,6 +1488,7 @@ def main() -> int:
     # budget checks; only where their geometry comes from differs.
     specs = specs + _procedural_specs(args.vector_root)
     specs = specs + _dimensional_specs(args.vector_root)
+    specs = specs + _crs_kind_specs(args.vector_root)
 
     # The large cases (plan 28 phase 3) do not: they hold 10,000 features, so
     # they have their own writer, their own fingerprint and their own budget.

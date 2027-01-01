@@ -112,10 +112,10 @@ Valid mixed GeometryCollection case for loader and metadata coverage.
 ## Related cases
 
 - [Spike Invalid Polygon](spike_invalid_polygon.md) -- `spike_invalid_polygon`
+- [British National Grid Polygon](british_national_grid_polygon.md) -- `british_national_grid_polygon`
 - [Dense Ring Polygon (4096 vertices)](dense_ring_polygon_4k.md) -- `dense_ring_polygon_4k`
 - [Dense Ring Polygon (4096 vertices, GeoPackage)](dense_ring_polygon_4k_gpkg.md) -- `dense_ring_polygon_4k_gpkg`
 - [Equator Crossing Line](equator_crossing_line.md) -- `equator_crossing_line`
-- [Format-Limited KML Case](format_limited_kml_case.md) -- `format_limited_kml_case`
 
 <script type="application/ld+json">
 {

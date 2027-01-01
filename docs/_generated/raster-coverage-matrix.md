@@ -4,8 +4,8 @@ description: Which raster dtypes, band counts, NoData conventions and edge cases
 
 ### Raster coverage matrix (current vs target)
 
-Total bundled raster cases scanned: **47**.
-Cases declaring typed band-count expectations: **34/47**.
+Total bundled raster cases scanned: **49**.
+Cases declaring typed band-count expectations: **36/49**.
 
 #### A) Product families
 
@@ -13,8 +13,8 @@ Cases declaring typed band-count expectations: **34/47**.
 |---|---:|---:|
 | Optical / RGB | ✅ 5 case(s) | ✅ required |
 | Multispectral | ✅ 3 case(s) | ✅ required |
-| Mask | ✅ 3 case(s) | ✅ required |
-| DEM / Terrain | ✅ 3 case(s) | ✅ required |
+| Mask | ✅ 5 case(s) | ✅ required |
+| DEM / Terrain | ✅ 10 case(s) | ✅ required |
 | Derived index (NDVI) | ✅ 2 case(s) | ✅ required |
 | SAR / Radar | ✅ 2 case(s) | ✅ required |
 | COG | ✅ 2 case(s) | ✅ required |

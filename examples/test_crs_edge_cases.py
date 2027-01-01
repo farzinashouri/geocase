@@ -19,6 +19,11 @@ geocase_case = cast(TypedMarkerDecorator, pytest.mark.geocase_case)
 def test_selected_vector_cases_have_crs(geocase: Any) -> None:
 	gdf = geocase.load()
 
+	# `no_crs_shapefile` is in this selection on purpose: the file has no CRS.
+	if geocase.metadata.assertions.expect_crs is False:
+		assert gdf.crs is None
+		return
+
 	assert gdf.crs is not None
 	assert gdf.crs.to_epsg() is not None
 

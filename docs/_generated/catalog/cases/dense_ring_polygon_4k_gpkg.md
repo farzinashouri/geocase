@@ -116,9 +116,9 @@ hand-authored single-feature GeoJSON files and this geometry is generated. The
 
 - [Dense Ring Polygon (4096 vertices)](dense_ring_polygon_4k.md) -- `dense_ring_polygon_4k`
 - [Fractal Coastline Polygon](fractal_coastline_polygon.md) -- `fractal_coastline_polygon`
+- [British National Grid Polygon](british_national_grid_polygon.md) -- `british_national_grid_polygon`
 - [Format-Limited KML Case](format_limited_kml_case.md) -- `format_limited_kml_case`
 - [Format-limited Precision Polygon](format_limited_precision_polygon.md) -- `format_limited_precision_polygon`
-- [Invalid Geometry at Feature 9,999 (GeoPackage)](invalid_geometry_at_scale_gpkg.md) -- `invalid_geometry_at_scale_gpkg`
 
 <script type="application/ld+json">
 {

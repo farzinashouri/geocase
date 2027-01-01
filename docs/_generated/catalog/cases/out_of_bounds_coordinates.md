@@ -62,7 +62,7 @@ Expose code that silently accepts coordinates outside valid geographic ranges. L
 ## Risk types covered
 
 - `crs/lat_lon_swap`
-- `crs/projection_failure`
+- [`crs/projection_failure`](../risk/crs-projection-failure.md)
 - `extent/coordinate_range_error`
 - `format/spatial_index_failure`
 - [`geometry/silent_invalid`](../risk/geometry-silent-invalid.md)

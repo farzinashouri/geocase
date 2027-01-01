@@ -111,7 +111,7 @@ Computed from the actual bytes and gated against them. Grade your own output aga
 - [Optical Dateline Small](optical_dateline_small.md) -- `optical_dateline_small`
 - [Optical Dateline West Small](optical_dateline_west_small.md) -- `optical_dateline_west_small`
 - [Optical RGB Small](optical_rgb_small.md) -- `optical_rgb_small`
-- [DEM Small](dem_small.md) -- `dem_small`
+- [DEM With a Compound CRS](compound_crs_dem_small.md) -- `compound_crs_dem_small`
 
 <script type="application/ld+json">
 {
