@@ -254,6 +254,7 @@ def check_raster_content(case_dir: Path, metadata: CaseMetadata) -> list[str]:
 
     from geocase.assertions.crs import assert_epsg, assert_has_crs
     from geocase.assertions.raster import (
+        _matches_nodata,
         assert_band_count,
         assert_band_names,
         assert_colormap_present,
@@ -390,7 +391,11 @@ def check_raster_content(case_dir: Path, metadata: CaseMetadata) -> list[str]:
                 "expected_nodata_value",
                 lambda: assert_nodata_value(src, expected),
             )
-            if src.nodata == expected and _total_nodata_pixels(src, expected) == 0:
+            if (
+                src.nodata is not None
+                and _matches_nodata(src.nodata, expected)
+                and _total_nodata_pixels(src, expected) == 0
+            ):
                 errors.append(
                     _err(
                         metadata,

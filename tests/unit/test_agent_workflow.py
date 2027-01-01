@@ -372,3 +372,11 @@ def test_pull_request_template_asks_who_checked_the_work() -> None:
     for heading in ("## AI tools", "## What I checked myself", "## What I am unsure"):
         assert heading in text
     assert "CONTRIBUTING.md" in text
+
+
+def test_contributors_are_told_to_regenerate_the_changelog_page() -> None:
+    # CI fails when docs/changelog.md is behind CHANGELOG.md. Outside
+    # contributors missed the step because no page they read named the command.
+    command = "python scripts/generate_changelog_page.py"
+    for name in ("CONTRIBUTING.md", ".github/pull_request_template.md"):
+        assert command in (ROOT / name).read_text(encoding="utf-8"), name

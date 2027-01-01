@@ -107,9 +107,10 @@ assert_bounds(tuple(gdf.total_bounds), case.extent)
 
 Checks the raster band count.
 
-### `assert_nodata_value(dataset, expected_value)`
+### `assert_nodata_value(src, expected_nodata=None)`
 
-Checks the raster NoData value.
+Checks that the raster declares a NoData value. If you pass an expected
+value, it must match the tag. Two NaNs count as a match.
 
 ### `assert_dtype(dataset, expected_dtype)`
 
@@ -119,13 +120,14 @@ Checks raster dtype.
 
 Checks raster dimensions.
 
-### `assert_nodata_masked(data)`
+### `assert_nodata_masked(data, nodata)`
 
-Checks that NoData values are masked in a read array.
+Checks that at least one pixel matches `nodata`. Pass `np.nan` to look for NaN pixels.
 
-### `assert_no_nodata_pixels(data)`
+### `assert_no_nodata_pixels(data, nodata)`
 
-Checks that the raster array contains no NoData pixels.
+Checks that no pixel matches `nodata`. For example, after filling NaNs,
+`assert_no_nodata_pixels(data, np.nan)` reports how many remain if any are left.
 
 ---
 

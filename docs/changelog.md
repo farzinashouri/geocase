@@ -28,6 +28,19 @@ the entry verbatim.
 
 ## [Unreleased]
 
+### Fixed
+
+- `assert_nodata_value`, `assert_nodata_masked` and `assert_no_nodata_pixels`
+  now recognize NaN as a NoData sentinel. The catalog also checks that a
+  declared `expected_nodata_value` of NaN occurs in the pixels (#230).
+
+### Changed — rules for AI-assisted and outside contributions
+
+No case, CRS, dtype, nodata, id or `risk_types` changed. `CONTRIBUTING.md` now asks
+contributors to comment on an issue before opening a pull request, to disclose AI tools,
+and to have a person check the work. A new pull request template asks about both. The development agent takes work and instructions
+only from issues and comments written by the owner, and skips pull requests from forks.
+
 ### Fixed — raster coverage counts use exact tags (#223)
 
 The coverage matrix now counts each matching case once per product family

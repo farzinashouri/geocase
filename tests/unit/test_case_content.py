@@ -139,6 +139,23 @@ def test_expected_nodata_value_mismatch_is_an_error(tmp_path):
     assert any("expected_nodata_value" in e for e in errors)
 
 
+@pytest.mark.parametrize("border", [0, 1])
+def test_expected_nan_requires_matching_pixels(tmp_path, border):
+    from geocase.catalog.content import check_case_content
+    from geocase.raster import raster_fixture
+
+    spec = raster_fixture(dtype="float32", nodata=float("nan"), nodata_border=border)
+    spec.write(tmp_path / "nan.tif")
+    meta = _raster_metadata("nan_value", "nan.tif", expected_nodata_value=float("nan"))
+    errors = check_case_content(tmp_path, meta)
+
+    if border:
+        assert errors == []
+    else:
+        assert len(errors) == 1
+        assert "no pixel takes that value" in errors[0]
+
+
 def test_nan_nodata_convention_is_detected(tmp_path):
     """NaN never equals itself, so ``== nodata`` counting must be NaN-aware."""
     from geocase.catalog.content import check_case_content

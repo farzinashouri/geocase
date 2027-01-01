@@ -14,6 +14,9 @@ Two are maintained deliberately and are not interchangeable:
 - **Test first.** Write the failing test, watch it fail, then write the code that makes it pass.
 - **Docs follow code** in the same change. Generated files (`docs/_generated/*`, catalog pages, checksums) are regenerated, never hand-edited.
 - **Corpus changes are named** in `CHANGELOG.md` by case id and by what changed.
+- **If you edit `CHANGELOG.md`**, run `python scripts/generate_changelog_page.py` and commit
+  `docs/changelog.md` in the same pull request. CI fails if the two files differ. The script
+  needs only Python, no conda environment.
 - Adding a case: see [docs/adding-a-case.md](docs/adding-a-case.md).
 
 ## Gates

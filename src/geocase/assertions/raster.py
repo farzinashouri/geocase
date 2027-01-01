@@ -27,6 +27,13 @@ def assert_band_count(
         raise AssertionError(msg or f"Expected {expected} band(s), got {actual}")
 
 
+def _matches_nodata(values: Any, nodata: float | int) -> Any:
+    """Match a scalar tag or an array of pixels, treating NaN as a sentinel."""
+    if isinstance(nodata, (float, np.floating)) and np.isnan(nodata):
+        return np.isnan(values)
+    return values == nodata
+
+
 def assert_nodata_value(
     src: Any,
     expected_nodata: float | int | None = None,
@@ -43,7 +50,7 @@ def assert_nodata_value(
     actual = src.nodata
     if actual is None:
         raise AssertionError(msg or "Raster has no NoData value set (nodata is None)")
-    if expected_nodata is not None and actual != expected_nodata:
+    if expected_nodata is not None and not _matches_nodata(actual, expected_nodata):
         raise AssertionError(msg or f"Expected NoData={expected_nodata}, got {actual}")
 
 
@@ -111,7 +118,7 @@ def assert_nodata_masked(
     Raises:
         AssertionError: If no pixel matches the nodata value.
     """
-    if not np.any(data == nodata):
+    if not np.any(_matches_nodata(data, nodata)):
         raise AssertionError(
             msg or f"No pixels equal to NoData value {nodata} found in data"
         )
@@ -130,7 +137,7 @@ def assert_no_nodata_pixels(
     Raises:
         AssertionError: If any pixel matches the nodata value.
     """
-    count = int(np.sum(data == nodata))
+    count = int(np.sum(_matches_nodata(data, nodata)))
     if count > 0:
         raise AssertionError(
             msg or f"Found {count} pixel(s) equal to NoData value {nodata}"

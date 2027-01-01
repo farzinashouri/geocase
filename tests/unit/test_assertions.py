@@ -4,6 +4,7 @@ Exercises all assertion functions against the real bundled test data.
 """
 
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -272,6 +273,14 @@ class TestAssertBandCount:
 
 
 class TestAssertNodataValue:
+    def test_nan_matches_nan(self):
+        assert_nodata_value(SimpleNamespace(nodata=float("nan")), np.nan)
+
+    @pytest.mark.parametrize("actual, expected", [(np.nan, 0), (0, np.nan)])
+    def test_nan_does_not_match_a_number(self, actual, expected):
+        with pytest.raises(AssertionError, match="Expected NoData"):
+            assert_nodata_value(SimpleNamespace(nodata=actual), expected)
+
     def test_nodata_present(self):
         """Accepts a raster that defines any NoData value."""
         case = RasterCase(_meta(_NODATA), _NODATA)
@@ -330,6 +339,15 @@ class TestAssertShape:
 
 
 class TestAssertNodataMasked:
+    def test_nan_pixels_present(self):
+        assert_nodata_masked(np.array([[np.nan, 1.0]]), np.nan)
+
+    def test_integer_pixels_cannot_match_nan(self):
+        data = np.array([[0, 1]], dtype=np.int16)
+        with pytest.raises(AssertionError, match="No pixels"):
+            assert_nodata_masked(data, np.nan)
+        assert_no_nodata_pixels(data, np.nan)
+
     def test_nodata_pixels_present(self):
         """Accepts arrays that contain pixels equal to the NoData sentinel."""
         case = RasterCase(_meta(_NODATA), _NODATA)
@@ -345,6 +363,11 @@ class TestAssertNodataMasked:
 
 
 class TestAssertNoNodataPixels:
+    def test_nan_pixels_are_counted(self):
+        data = np.array([[np.nan, 1.0, np.nan]], dtype=np.float32)
+        with pytest.raises(AssertionError, match="Found 2 pixel"):
+            assert_no_nodata_pixels(data, np.nan)
+
     def test_clean_array_passes(self):
         """Accepts arrays without any NoData pixels."""
         data = np.ones((10, 10), dtype=np.float32)
