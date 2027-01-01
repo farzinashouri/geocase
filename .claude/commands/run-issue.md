@@ -12,9 +12,9 @@ Issue: `$ARGUMENTS`. If it is empty or not a number, ask for the issue number
 and stop.
 
 1. **Check the issue.**
-   `gh issue view <N> --json number,title,state,labels`.
-   It must have state `OPEN`, the label `agent:ready`, and not the label
-   `blocked`. If one fails, say which one and stop. Do not change labels:
+   `gh issue view <N> --json number,title,state,labels,author`.
+   It must be opened by `farzinashouri`, and have state `OPEN`, the label
+   `agent:ready`, and not the label `blocked`. If one fails, say which one and stop. Do not change labels:
    the owner decides whether the issue is ready.
 2. **Check the workflow.**
    `gh api repos/{owner}/{repo}/actions/workflows/agent.yml --jq .state`.

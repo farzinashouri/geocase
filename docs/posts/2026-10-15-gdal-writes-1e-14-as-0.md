@@ -30,7 +30,7 @@ for v in ("1e-13", "1e-14"):
 1e-14 -> POINT (0.0 1.0)
 ```
 
-The GeoJSON writer behaves the same way. Feeding the
+The GeoJSON writer behaves the same way. The
 [`numeric_boundary_1e14`](../_generated/catalog/cases/numeric_boundary_1e14.md)
 file holds one point, both coordinates `1e-14`. Reading those two numbers from
 the file with `json` and passing them through the same

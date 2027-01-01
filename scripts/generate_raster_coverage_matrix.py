@@ -26,11 +26,11 @@ from geocase.catalog.loader import load_case_index, load_case_metadata  # noqa: 
 
 PRODUCT_FAMILIES: list[tuple[str, list[str]]] = [
     ("Optical / RGB", ["optical", "rgb"]),
-    ("Multispectral", ["multispectral", "sentinel2", "sentinel-2"]),
+    ("Multispectral", ["multispectral"]),
     ("Mask", ["mask", "water", "landcover"]),
-    ("DEM / Terrain", ["dem", "terrain", "elevation"]),
+    ("DEM / Terrain", ["dem", "terrain"]),
     ("Derived index (NDVI)", ["ndvi", "index"]),
-    ("SAR / Radar", ["sar", "radar"]),
+    ("SAR / Radar", ["sar"]),
     ("COG", ["cog"]),
 ]
 
@@ -49,10 +49,10 @@ DTYPE_TARGETS: list[tuple[str, str]] = [
     ("complex64", WANTED),
 ]
 
-DELIVERY_STYLES: list[tuple[str, list[str]]] = [
-    ("Single-file GeoTIFF", ["delivery:single-file", "single-file"]),
-    ("Internal overviews / COG", ["cog", "overviews"]),
-    ("External overviews", ["external_overviews", "external-overviews"]),
+DELIVERY_STYLES: list[tuple[str, str]] = [
+    ("Single-file GeoTIFF", "delivery:single-file"),
+    ("Internal overviews / COG", "cog"),
+    ("External overviews", "delivery:external-overviews"),
 ]
 
 # Matched on tags only: many files are deflate-compressed without being about
@@ -137,30 +137,17 @@ def _check_against_case_index(entries: list[object]) -> str | None:
     return " ".join(parts)
 
 
-def _case_text(meta: object) -> str:
-    tags = " ".join(getattr(meta, "tags", []))
-    risks = " ".join(getattr(meta, "risk_types", []))
-    description = getattr(meta, "description", "") or ""
-    title = getattr(meta, "title", "") or ""
-    identifier = getattr(meta, "id", "") or ""
-    return f"{identifier} {title} {description} {tags} {risks}".lower()
-
-
-def _has_any(text: str, terms: list[str]) -> bool:
-    return any(term in text for term in terms)
-
-
 def _present(flag: bool) -> str:
     return "✅ present" if flag else "❌ missing"
 
 
 def _build_markdown(entries: list[object]) -> str:
-    texts = [_case_text(meta) for meta in entries]
-    tags = {tag for meta in entries for tag in getattr(meta, "tags", [])}
+    case_tags = [set(getattr(meta, "tags", [])) for meta in entries]
+    tags = {tag for group in case_tags for tag in group}
 
     family_counts = {
-        label: sum(1 for text in texts if _has_any(text, terms))
-        for label, terms in PRODUCT_FAMILIES
+        label: sum(1 for group in case_tags if not group.isdisjoint(family_tags))
+        for label, family_tags in PRODUCT_FAMILIES
     }
     dtype_present = {
         dtype: any(
@@ -169,10 +156,7 @@ def _build_markdown(entries: list[object]) -> str:
         )
         for dtype, _target in DTYPE_TARGETS
     }
-    delivery_present = {
-        label: any(_has_any(text, terms) for text in texts)
-        for label, terms in DELIVERY_STYLES
-    }
+    delivery_present = {label: tag in tags for label, tag in DELIVERY_STYLES}
     delivery_present["Compression variants"] = any(
         tag.startswith(COMPRESSION_TAG_PREFIX) for tag in tags
     )
@@ -204,7 +188,7 @@ def _build_markdown(entries: list[object]) -> str:
     lines.append("")
     lines.append("| Product family | Current coverage | Target |")
     lines.append("|---|---:|---:|")
-    for label, _terms in PRODUCT_FAMILIES:
+    for label, _family_tags in PRODUCT_FAMILIES:
         count = family_counts[label]
         status = f"✅ {count} case(s)" if count else "❌ missing"
         lines.append(f"| {label} | {status} | {REQUIRED} |")

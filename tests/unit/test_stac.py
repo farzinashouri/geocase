@@ -173,10 +173,12 @@ class TestHrefsResolve:
         """Test the asset href resolves to the case's materialized bytes."""
         from pathlib import Path
         from urllib.parse import urlparse
+        from urllib.request import url2pathname
 
         href = item_for_case("dem_small")["assets"]["data"]["href"]
         assert href.startswith("file://")
-        assert Path(urlparse(href).path).is_file()
+        # urlparse leaves spaces and non-ASCII characters percent-encoded.
+        assert Path(url2pathname(urlparse(href).path)).is_file()
 
     def test_hrefs_can_be_plain_paths_for_consumers_that_dislike_file_urls(self):
         """Test ``absolute_href=False`` yields a bare path."""

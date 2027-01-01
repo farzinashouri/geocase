@@ -152,6 +152,7 @@ Plan 44 phase 2, from the 2026-09-06 run against GDAL `d6fd56f52d`. See
 ## Read more
 
 - [GDAL writes 1e-14 as 0, and says nothing](../../../posts/2026-10-15-gdal-writes-1e-14-as-0.md)
+- [How do you test GDAL when there is no answer key?](../../../posts/2026-12-26-testing-without-an-answer-key.md)
 
 <script type="application/ld+json">
 {

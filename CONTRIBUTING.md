@@ -27,6 +27,34 @@ mkdocs build --strict
 
 Catalog gates are listed in [CLAUDE.md](CLAUDE.md) and need the conda environment.
 
+## Before you open a pull request
+
+Comment on the issue first and wait for a reply, so that two people don't do
+the same work. If there is no issue, open one. A typo or a broken link needs
+neither.
+
+The label `agent:ready` marks work planned for the maintainer's own agent. It
+is not an open invitation: ask before you take one.
+
+## Using AI tools
+
+AI-assisted contributions are welcome. GeoCase is built with AI help too. The
+same rules apply to everyone:
+
+- **Say so.** Name the tool in the pull request and say what it did.
+- **A person checks it first.** Read the whole diff, run the tests, and be able
+  to explain every change. List only checks that you really ran.
+- **A person answers.** Reply to review questions yourself.
+- **No unattended agents.** Don't point an agent at this repository to find
+  issues and open pull requests without a person reviewing each one.
+- **One at a time.** Until your first pull request is merged, keep one open.
+
+The pull request template asks about these points. The maintainer may also ask
+you a question about the change before reviewing it.
+
+Pull requests that don't follow these rules may be closed without a full
+review. You are welcome to come back with one that does.
+
 ## Found a bug?
 
 Open an issue with the bug report template. Include the case id and a minimal repro.

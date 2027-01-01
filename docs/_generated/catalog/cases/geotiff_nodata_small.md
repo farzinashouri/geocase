@@ -143,6 +143,7 @@ statistics validation.
 ## Read more
 
 - [Why your raster mean is negative](../../../posts/2026-10-29-why-your-raster-mean-is-negative.md)
+- [How do you test GDAL when there is no answer key?](../../../posts/2026-12-26-testing-without-an-answer-key.md)
 
 <script type="application/ld+json">
 {

@@ -9,8 +9,9 @@ The nearest candidates (``rasterize_match_wgs84_polygon``,
 The trap this case encodes: both layers are individually well-formed and both
 parse without warning. The defect only exists in the pair -- the sidecar's
 coordinates are UTM 33N metres while its ``crs`` member declares EPSG:4326.
-Code that trusts the declaration overlays them and sees agreement; code that
-reprojects properly puts them ~5000 km apart.
+Reading those metres as degrees, then wrapping longitude and clamping
+latitude, puts the southwest corner about 3359 km from its reference point.
+Reprojecting from UTM 33N brings the two footprints into agreement.
 
 See docs/plans/36-rc3-release-runbook-and-crs-mismatch.md, Phase 2, which
 executes plan 27 section 1.1's ``crs_mismatch_overlay_pair``.

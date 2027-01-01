@@ -59,6 +59,47 @@ def _rows(markdown: str) -> dict[str, tuple[str, str]]:
     return rows
 
 
+@pytest.mark.parametrize(
+    ("label", "tags"),
+    [
+        ("Optical / RGB", ("optical", "rgb")),
+        ("Multispectral", ("multispectral",)),
+        ("Mask", ("mask", "water", "landcover")),
+        ("DEM / Terrain", ("dem", "terrain")),
+        ("Derived index (NDVI)", ("ndvi", "index")),
+        ("SAR / Radar", ("sar",)),
+        ("COG", ("cog",)),
+    ],
+)
+def test_product_family_counts_each_matching_case_once(matrix, label, tags):
+    mention = _case("transparency:mask", "radar", "elevation", "sentinel2")
+    mention.title = " ".join(tags)
+    mention.description = f"Compare {label} with {mention.title}"
+    mention.id = f"geotiff_{tags[0]}_small"
+    mention.risk_types = [f"raster/{tags[0]}"]
+    assert _rows(matrix._build_markdown([mention]))[label] == (MISSING, REQUIRED)
+
+    entries = [_case(tag) for tag in tags] + [_case(*tags)]
+    assert _rows(matrix._build_markdown(entries))[label] == (
+        f"✅ {len(entries)} case(s)",
+        REQUIRED,
+    )
+
+
+@pytest.mark.parametrize(
+    ("label", "tag"),
+    [
+        ("Single-file GeoTIFF", "delivery:single-file"),
+        ("Internal overviews / COG", "cog"),
+        ("External overviews", "delivery:external-overviews"),
+    ],
+)
+def test_delivery_requires_an_exact_tag(matrix, label, tag):
+    mention = _case(f"{tag}-other", description=f"Mentions {tag}")
+    assert _rows(matrix._build_markdown([mention]))[label] == (MISSING, REQUIRED)
+    assert _rows(matrix._build_markdown([_case(tag)]))[label] == (PRESENT, REQUIRED)
+
+
 def test_section_d_follows_section_c(matrix):
     markdown = matrix._build_markdown([_case()])
     heading = "#### D) Transparency and georeferencing"

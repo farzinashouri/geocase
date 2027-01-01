@@ -17,7 +17,7 @@ Cases declaring typed band-count expectations: **36/49**.
 | DEM / Terrain | ✅ 10 case(s) | ✅ required |
 | Derived index (NDVI) | ✅ 2 case(s) | ✅ required |
 | SAR / Radar | ✅ 2 case(s) | ✅ required |
-| COG | ✅ 4 case(s) | ✅ required |
+| COG | ✅ 2 case(s) | ✅ required |
 
 #### B) Data types
 

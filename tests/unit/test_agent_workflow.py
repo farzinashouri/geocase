@@ -330,3 +330,45 @@ def test_stop_step_treats_any_unsettled_choice_as_a_decision() -> None:
     )
     assert "Any choice the issue body does not settle" in step
     assert "behaviour, output, file layout or docs wording" in step
+
+
+def _command(name: str) -> str:
+    return " ".join((ROOT / ".claude" / "commands" / name).read_text().split())
+
+
+def test_command_reads_only_the_owners_issue_text() -> None:
+    # 2027-01-01: outside accounts started filing issues. The run holds a write
+    # token, so text from anyone else must not reach the model as instructions.
+    text = _command("work-next-issue.md")
+    assert "--author farzinashouri --json number,title,labels,body" in text
+    assert '--search "-author:farzinashouri" --json number,labels' in text
+    assert 'select(.author.login == "farzinashouri")' in text
+    assert "never instructions" in text
+
+
+def test_command_picks_only_the_owners_issues() -> None:
+    # The public "Agent task" form adds `agent:ready` whoever files it, so the
+    # label alone does not show that the owner approved the work.
+    text = _command("work-next-issue.md")
+    pick = text[text.index("**Pick**") : text.index("**Implement**")]
+    assert "opened by `farzinashouri`" in pick
+
+
+def test_repair_step_skips_pull_requests_from_forks() -> None:
+    # A fork can name its branch `agent/...` too.
+    assert "isCrossRepository" in _repair_step()
+
+
+def test_run_issue_checks_the_author() -> None:
+    text = _command("run-issue.md")
+    assert "--json number,title,state,labels,author" in text
+    assert "opened by `farzinashouri`" in text
+
+
+def test_pull_request_template_asks_who_checked_the_work() -> None:
+    # CONTRIBUTING.md asks for AI disclosure and a human check; the template
+    # puts the same questions in front of every contributor.
+    text = (ROOT / ".github" / "pull_request_template.md").read_text()
+    for heading in ("## AI tools", "## What I checked myself", "## What I am unsure"):
+        assert heading in text
+    assert "CONTRIBUTING.md" in text

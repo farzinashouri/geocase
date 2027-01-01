@@ -178,6 +178,10 @@ This case is **GeoPackage-specific** because of SQLite's explicit NULL handling.
 - [GeoJSON Precision Loss Roundtrip](precision_loss_geojson_roundtrip.md) -- `precision_loss_geojson_roundtrip`
 - [Shapefile Legacy DBF Encoding](shapefile_encoding_legacy.md) -- `shapefile_encoding_legacy`
 
+## Read more
+
+- [How do you test GDAL when there is no answer key?](../../../posts/2026-12-26-testing-without-an-answer-key.md)
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

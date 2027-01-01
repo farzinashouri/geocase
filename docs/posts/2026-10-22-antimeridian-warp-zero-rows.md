@@ -89,7 +89,7 @@ each half, so two pre-split grids may not line up.
 The issue is [gdal#15266](https://github.com/OSGeo/gdal/issues/15266), now
 closed. The fix, [gdal#15274](https://github.com/OSGeo/gdal/pull/15274), was
 merged on 2026-10-01. It does not change the computed grid: it makes
-`GDALSuggestedWarpOutput2` raise an error when the computed dimensions are zero,
+`AutoCreateWarpedVRT` raise an error when the computed dimensions are zero,
 so the failure is reported at the call that caused it. The fix is in GDAL's
 main branch and will reach users with a future release; GDAL 3.12.2 still
 returns the zero-row dataset. A source that crosses 180 degrees is still not
